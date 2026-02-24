@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALZAIM Ali - Full Stack Developer & AI Engineer</title>
+    
+    <!-- Meta Tags -->
+    <meta property="og:title" content="ALZAIM Ali - Full Stack Developer & AI Engineer">
+    <meta property="og:description" content="Full Stack Developer, AI Engineer, and Business Strategist creating intelligent digital solutions.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1534665482403-a909d0d97c67?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+    <meta property="og:url" content="https://yourportfolio.com">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ===========================================
+           CSS VARIABLES & THEME SYSTEM
+        =========================================== */
+        :root {
+            /* Light theme (default) */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #14b8a6;
+            --accent-secondary: #0d9488;
+            --accent-gradient: linear-gradient(135deg, #14b8a6, #0d9488);
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            --navbar-bg: rgba(255, 255, 255, 0.95);
+            --navbar-height: 80px;
+            --navbar-scrolled-height: 70px;
+            --chat-bg: #ffffff;
+            --chat-user-bg: #14b8a6;
+            --chat-ai-bg: #f1f5f9;
+            --goal-card-bg: linear-gradient(135deg, rgba(20, 184, 166, 0.05), rgba(13, 148, 136, 0.1));
+            --hobby-tag-bg: rgba(20, 184, 166, 0.1);
+        }
+
+        /* Dark theme */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --accent-primary: #2dd4bf;
+            --accent-secondary: #14b8a6;
+            --border-color: #334155;
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+            --navbar-bg: rgba(15, 23, 42, 0.95);
+            --chat-bg: #1e293b;
+            --chat-ai-bg: #334155;
+            --goal-card-bg: linear-gradient(135deg, rgba(45, 212, 191, 0.1), rgba(20, 184, 166, 0.15));
+            --hobby-tag-bg: rgba(45, 212, 191, 0.15);
+        }
+
+        /* Theme transition */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* ===========================================
+           RESET & BASE STYLES
+        =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        /* ===========================================
+           TYPOGRAPHY & UTILITIES
+        =========================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px var(--accent-primary);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===========================================
+           ENHANCED NAVBAR WITH LANGUAGE SWITCHER
+        =========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            height: var(--navbar-height);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header.scrolled {
+            height: var(--navbar-scrolled-height);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Professional Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .lang-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 10px -2px var(--accent-primary);
+        }
+
+        .lang-btn.active::before {
+            display: none;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle i {
+            color: var(--accent-primary);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* ===========================================
+           RTL SUPPORT
+        =========================================== */
+        html[dir="rtl"] {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .navbar {
+            flex-direction: row-reverse;
+        }
+
+        html[dir="rtl"] .nav-links {
+            padding-right: 0;
+        }
+
+        html[dir="rtl"] .nav-links a::after {
+            left: auto;
+            right: 0;
+        }
+
+        html[dir="rtl"] .hero-content {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .hero-btns {
+            justify-content: flex-start;
+        }
+
+        html[dir="rtl"] .about-content {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .skill-item {
+            flex-direction: row-reverse;
+        }
+
+        html[dir="rtl"] .skill-item i {
+            margin-right: 0;
+            margin-left: 15px;
+        }
+
+        html[dir="rtl"] .contact-item {
+            flex-direction: row-reverse;
+        }
+
+        html[dir="rtl"] .footer-col h3::after {
+            left: auto;
+            right: 0;
+        }
+
+        html[dir="rtl"] .footer-links a:hover {
+            padding-left: 0;
+            padding-right: 5px;
+        }
+
+        html[dir="rtl"] .testimonial-author {
+            flex-direction: row-reverse;
+        }
+
+        html[dir="rtl"] .chat-input {
+            flex-direction: row-reverse;
+        }
+
+        /* ===========================================
+           HERO SECTION
+        =========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--navbar-height);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-primary) 0%, transparent 50%);
+            opacity: 0.05;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===========================================
+           ABOUT SECTION
+        =========================================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* ===========================================
+           GOAL SECTION - NEW
+        =========================================== */
+        .goal-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .goal-statement {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: var(--goal-card-bg);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .goal-statement h3 {
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .goal-statement p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .goal-quote {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-top: 30px;
+            padding: 20px;
+            border-left: 4px solid var(--accent-primary);
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        html[dir="rtl"] .goal-quote {
+            border-left: none;
+            border-right: 4px solid var(--accent-primary);
+            text-align: right;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .goal-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px var(--accent-primary);
+        }
+
+        .goal-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .goal-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .goal-card:hover .goal-icon {
+            transform: rotate(360deg);
+        }
+
+        .goal-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .goal-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           HOBBIES SECTION - NEW
+        =========================================== */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .hobby-card {
+            background: var(--bg-secondary);
+            border-radius: 25px;
+            padding: 35px 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hobby-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-gradient);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(30px, 30px);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+        }
+
+        .hobby-card:hover::after {
+            transform: translate(20px, 20px) scale(1.5);
+            opacity: 0.1;
+        }
+
+        .hobby-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover .hobby-icon {
+            border-radius: 50%;
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .hobby-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .hobby-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hobby-tag {
+            padding: 6px 14px;
+            background: var(--hobby-tag-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-primary);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-tag:hover {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* ===========================================
+           SKILLS SECTION
+        =========================================== */
+        .skills-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .skill-category h3 i {
+            color: var(--accent-primary);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .skill-item i {
+            margin-right: 15px;
+            color: var(--accent-primary);
+        }
+
+        .skill-item:hover i {
+            color: white;
+        }
+
+        /* ===========================================
+           SOFT SKILLS SECTION
+        =========================================== */
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .soft-skill-card {
+            background: var(--bg-secondary);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .soft-skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+        }
+
+        .soft-skill-card i {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .soft-skill-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .soft-skill-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .soft-skill-card p {
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           SERVICES SECTION
+        =========================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+        }
+
+        .service-icon {
+            height: 150px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .service-content p {
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           TESTIMONIALS SECTION
+        =========================================== */
+        .testimonials-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-card {
+            flex: 0 0 100%;
+            padding: 20px;
+        }
+
+        .testimonial-content {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-primary);
+        }
+
+        .author-info h4 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .author-info span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .testimonials-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .testimonial-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-btn:hover {
+            background: var(--accent-secondary);
+            transform: scale(1.1);
+        }
+
+        .testimonials-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background: var(--accent-primary);
+            transform: scale(1.2);
+        }
+
+        /* ===========================================
+           CONTACT SECTION
+        =========================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+        }
+
+        .contact-form {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .form-control.error {
+            border-color: #ef4444;
+        }
+
+        .field-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .form-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-status.success {
+            background: #10b98120;
+            color: #10b981;
+            border: 1px solid #10b981;
+            display: block;
+        }
+
+        .form-status.error {
+            background: #ef444420;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            display: block;
+        }
+
+        /* ===========================================
+           AI CHATBOT
+        =========================================== */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 10px 30px -5px var(--accent-primary);
+            transition: all 0.3s ease;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: var(--chat-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-window.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: var(--accent-gradient);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .chat-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--accent-primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background: var(--chat-ai-bg);
+            color: var(--text-primary);
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .chat-input input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .chat-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--chat-ai-bg);
+            color: var(--text-secondary);
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-style: italic;
+        }
+
+        .typing-indicator.active {
+            display: block;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===========================================
+           FOOTER
+        =========================================== */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-gradient);
+        }
+
+        .footer-col p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .goal-quote {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-right {
+                position: static;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                padding: 100px 30px 30px;
+                transition: left 0.3s ease;
+                z-index: 1000;
+                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.1);
+            }
+
+            html[dir="rtl"] .nav-links {
+                left: auto;
+                right: -100%;
+            }
+
+            html[dir="rtl"] .menu-toggle:checked ~ .nav-right .nav-links {
+                left: auto;
+                right: 0;
+            }
+
+            .menu-toggle:checked ~ .nav-right .nav-links {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-right {
+                gap: 10px;
+            }
+
+            .theme-toggle span {
+                display: none;
+            }
+
+            .chat-window {
+                width: 300px;
+                right: -10px;
+            }
+
+            .goal-statement {
+                padding: 30px 20px;
+            }
+
+            .goal-statement h3 {
+                font-size: 1.8rem;
+            }
+
+            .goal-statement p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .soft-skills-grid,
+            .services-grid,
+            .goal-grid,
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+
+            .lang-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .goal-card,
+            .hobby-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Integrated Navigation -->
+    <header id="mainHeader">
+        <nav class="navbar">
+            <a href="#" class="logo" data-i18n="logo">ALZAIM Ali</a>
+            
+            <input type="checkbox" id="menuToggle" class="menu-toggle" hidden>
+            
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About</a></li>
+                    <li><a href="#goals" data-i18n="nav_goals">Goals</a></li>
+                    <li><a href="#hobbies" data-i18n="nav_hobbies">Hobbies</a></li>
+                    <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+                    <li><a href="#soft-skills" data-i18n="nav_soft_skills">Soft Skills</a></li>
+                    <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+                
+                <!-- Professional Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="en" id="langEn">EN</button>
+                    <button class="lang-btn" data-lang="ar" id="langAr">AR</button>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <span data-i18n="theme">Theme</span>
+                </button>
+                
+                <label for="menuToggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </label>
+            </div>
+        </nav>
+        <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1><span data-i18n="hero_greeting">Hi, I'm</span> <span data-i18n="hero_name">ALZAIM Ali</span></h1>
+                    <p data-i18n="hero_description">Full Stack Developer & AI Engineer specializing in creating intelligent, user-centered digital solutions that bridge cutting-edge AI technology with practical business applications.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn" data-i18n="hero_btn_contact">Get In Touch</a>
+                        <a href="#about" class="btn" style="background: transparent; border: 2px solid var(--accent-primary); color: var(--text-primary);" data-i18n="hero_btn_learn">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="alzaimali.png" alt="ALZAIM Ali">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="about_title">About Me</h2>
+                <p data-i18n="about_subtitle">Discover my journey in technology and business</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="alzaimali.png" alt="Ali ALZAIM">
+                </div>
+                <div class="about-text">
+                    <h3 data-i18n="about_heading">My Journey in Business & Technology</h3>
+                    <p data-i18n="about_para1">I'm Ali Abdalla Ismail Abdall, a passionate Full Stack Developer, AI Engineer, and Generative AI Specialist with a strong foundation in both technology and science. I specialize in creating intelligent, user-centered digital solutions that bridge the gap between cutting-edge AI technology and practical business applications.</p>
+                    <p data-i18n="about_para2">I completed my secondary education with a strong background in biology, which fuels my analytical thinking and problem-solving approach in tech. My journey into AI has deepened my understanding of how technology can be used to transform ideas into intelligent, human-focused experiences.</p>
+                    <p data-i18n="about_para3">Currently, I'm expanding my expertise by mastering Machine Learning and Deep Learning — exploring how data-driven intelligence can power the next generation of applications. Beyond tech, I bring valuable business experience from a young age, giving me a unique entrepreneurial mindset.</p>
+                    <a href="#contact" class="btn" data-i18n="about_btn">Let's Work Together</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================== -->
+    <!-- GOAL SECTION - NEW (INSERTED HERE)         -->
+    <!-- =========================================== -->
+    <section id="goals" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-i18n="goals_title">My Vision & Goals</h2>
+                <p data-i18n="goals_subtitle">Driven by purpose, guided by continuous learning</p>
+            </div>
+            
+            <div class="goal-content">
+                <!-- Main Vision Statement -->
+                <div class="goal-statement" data-aos="fade-up" data-aos-delay="100">
+                    <h3 data-i18n="goals_heading">Building Tomorrow's Solutions, Today</h3>
+                    <p data-i18n="goals_description">I believe that every challenge is an opportunity in disguise. My journey is fueled by an insatiable curiosity and a commitment to continuous learning. I don't just write code; I craft solutions that have the potential to transform lives and empower communities. Every book I read, every problem I solve, and every mistake I make is a stepping stone toward my ultimate goal: creating something meaningful that serves humanity.</p>
+                    <div class="goal-quote" data-i18n="goals_quote">
+                        "The only way to do great work is to love what you learn and never stop growing."
+                    </div>
+                </div>
+                
+                <!-- Goal Cards Grid -->
+                <div class="goal-grid">
+                    <!-- Card 1: Continuous Learning -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="goal-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4 data-i18n="goal1_title">Lifelong Learning</h4>
+                        <p data-i18n="goal1_desc">I dedicate time daily to reading and studying—from technical documentation to business biographies. Knowledge isn't just power; it's the foundation of innovation.</p>
+                    </div>
+                    
+                    <!-- Card 2: Problem Solving -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="goal-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h4 data-i18n="goal2_title">Solving Real Problems</h4>
+                        <p data-i18n="goal2_desc">I thrive on complexity. Whether it's debugging code or designing business strategies, I see challenges as puzzles waiting to be solved.</p>
+                    </div>
+                    
+                    <!-- Card 3: Entrepreneurial Vision -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="goal-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 data-i18n="goal3_title">Building a Legacy</h4>
+                        <p data-i18n="goal3_desc">My dream is to build a successful business that creates meaningful impact—developing products and services that genuinely help people.</p>
+                    </div>
+                    
+                    <!-- Card 4: Growth Mindset -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="goal-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4 data-i18n="goal4_title">Learning from Failure</h4>
+                        <p data-i18n="goal4_desc">Every mistake is a lesson. I embrace failure as a teacher, using setbacks as fuel to refine my approach and grow stronger.</p>
+                    </div>
+                    
+                    <!-- Card 5: Human Impact -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="goal-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4 data-i18n="goal5_title">Human-Centered Innovation</h4>
+                        <p data-i18n="goal5_desc">I'm driven by the dream of inventing something that helps humanity—technology that solves real problems and improves lives.</p>
+                    </div>
+                    
+                    <!-- Card 6: Entrepreneurial Mindset -->
+                    <div class="goal-card" data-aos="fade-up" data-aos-delay="700">
+                        <div class="goal-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 data-i18n="goal6_title">Business Acumen</h4>
+                        <p data-i18n="goal6_desc">I immerse myself in books on success, entrepreneurship, and self-development. Understanding business is as important as mastering technology.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================== -->
+    <!-- HOBBIES SECTION - NEW (INSERTED HERE)       -->
+    <!-- =========================================== -->
+    <section id="hobbies" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 data-i18n="hobbies_title">Beyond the Code</h2>
+                <p data-i18n="hobbies_subtitle">The habits and passions that shape my perspective</p>
+            </div>
+            
+            <div class="hobbies-grid">
+                <!-- Hobby 1: Reading -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hobby-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4 data-i18n="hobby1_title">Strategic Reading</h4>
+                    <p data-i18n="hobby1_desc">I devour books on business strategy, entrepreneurship, and personal development. Each page offers insights that shape my thinking and approach to building solutions.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby1_tag1">Success</span>
+                        <span class="hobby-tag" data-i18n="hobby1_tag2">Entrepreneurship</span>
+                        <span class="hobby-tag" data-i18n="hobby1_tag3">Self-Development</span>
+                        <span class="hobby-tag" data-i18n="hobby1_tag4">Innovation</span>
+                    </div>
+                </div>
+                
+                <!-- Hobby 2: Continuous Learning -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hobby-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4 data-i18n="hobby2_title">Deep Study</h4>
+                    <p data-i18n="hobby2_desc">Learning isn't a phase; it's a lifestyle. I dedicate hours daily to studying emerging technologies, business models, and timeless principles of success.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby2_tag1">AI/ML</span>
+                        <span class="hobby-tag" data-i18n="hobby2_tag2">Web Dev</span>
+                        <span class="hobby-tag" data-i18n="hobby2_tag3">Business</span>
+                        <span class="hobby-tag" data-i18n="hobby2_tag4">Strategy</span>
+                    </div>
+                </div>
+                
+                <!-- Hobby 3: Problem Solving -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hobby-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 data-i18n="hobby3_title">Algorithmic Thinking</h4>
+                    <p data-i18n="hobby3_desc">I find joy in breaking down complex problems and building elegant solutions. Whether it's coding challenges or business puzzles, I love the process of discovery.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby3_tag1">Algorithms</span>
+                        <span class="hobby-tag" data-i18n="hobby3_tag2">Logic</span>
+                        <span class="hobby-tag" data-i18n="hobby3_tag3">Optimization</span>
+                        <span class="hobby-tag" data-i18n="hobby3_tag4">Innovation</span>
+                    </div>
+                </div>
+                
+                <!-- Hobby 4: Strategic Thinking -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="hobby-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <h4 data-i18n="hobby4_title">Strategic Planning</h4>
+                    <p data-i18n="hobby4_desc">I think in systems and patterns. Analyzing market trends, planning product roadmaps, and anticipating future needs is a hobby that sharpens my business instincts.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby4_tag1">Market Analysis</span>
+                        <span class="hobby-tag" data-i18n="hobby4_tag2">Product Strategy</span>
+                        <span class="hobby-tag" data-i18n="hobby4_tag3">Vision</span>
+                        <span class="hobby-tag" data-i18n="hobby4_tag4">Planning</span>
+                    </div>
+                </div>
+                
+                <!-- Hobby 5: Entrepreneurial Mindset -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="hobby-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 data-i18n="hobby5_title">Entrepreneurial Exploration</h4>
+                    <p data-i18n="hobby5_desc">I'm constantly exploring business ideas, studying successful founders, and understanding what makes ventures thrive. It's not just work; it's a passion.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby5_tag1">Startups</span>
+                        <span class="hobby-tag" data-i18n="hobby5_tag2">Innovation</span>
+                        <span class="hobby-tag" data-i18n="hobby5_tag3">Leadership</span>
+                        <span class="hobby-tag" data-i18n="hobby5_tag4">Growth</span>
+                    </div>
+                </div>
+                
+                <!-- Hobby 6: Self-Improvement -->
+                <div class="hobby-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="hobby-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <h4 data-i18n="hobby6_title">Personal Mastery</h4>
+                    <p data-i18n="hobby6_desc">I believe in optimizing every aspect of life—from productivity systems to mindset training. Self-improvement is a disciplined practice, not an occasional activity.</p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag" data-i18n="hobby6_tag1">Productivity</span>
+                        <span class="hobby-tag" data-i18n="hobby6_tag2">Mindset</span>
+                        <span class="hobby-tag" data-i18n="hobby6_tag3">Discipline</span>
+                        <span class="hobby-tag" data-i18n="hobby6_tag4">Growth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="skills_title">Technical Skills</h2>
+                <p data-i18n="skills_subtitle">A combination of technical expertise and strategic thinking abilities</p>
+            </div>
+            
+            <div class="skills-categories">
+                <!-- Full Stack Development -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> <span data-i18n="skills_fullstack">Full Stack Development</span></h3>
+                    <div class="skills-list">
+                        <div class="skill-item"><i class="fas fa-code"></i> <span><strong data-i18n="skills_frontend">Frontend:</strong> <span data-i18n="skills_frontend_list">HTML5, CSS3, JavaScript, React.js, Vue.js</span></span></div>
+                        <div class="skill-item"><i class="fas fa-server"></i> <span><strong data-i18n="skills_backend">Backend:</strong> <span data-i18n="skills_backend_list">Node.js, Express.js, Python, Django, Flask</span></span></div>
+                        <div class="skill-item"><i class="fas fa-database"></i> <span><strong data-i18n="skills_database">Database:</strong> <span data-i18n="skills_database_list">MongoDB, MySQL, PostgreSQL, Firebase</span></span></div>
+                        <div class="skill-item"><i class="fas fa-mobile-alt"></i> <span><strong data-i18n="skills_mobile">Mobile:</strong> <span data-i18n="skills_mobile_list">React Native, Flutter</span></span></div>
+                        <div class="skill-item"><i class="fas fa-cloud"></i> <span><strong data-i18n="skills_devops">DevOps:</strong> <span data-i18n="skills_devops_list">AWS, Docker, CI/CD, Git</span></span></div>
+                    </div>
+                </div>
+                
+                <!-- AI & Machine Learning -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-robot"></i> <span data-i18n="skills_ai">AI & Machine Learning</span></h3>
+                    <div class="skills-list">
+                        <div class="skill-item"><i class="fas fa-brain"></i> <span><strong data-i18n="skills_ai_eng">AI Engineering:</strong> <span data-i18n="skills_ai_list">TensorFlow, PyTorch, Keras</span></span></div>
+                        <div class="skill-item"><i class="fas fa-magic"></i> <span><strong data-i18n="skills_genai">Generative AI:</strong> <span data-i18n="skills_genai_list">GPT, DALL-E, Stable Diffusion</span></span></div>
+                        <div class="skill-item"><i class="fas fa-comments"></i> <span><strong data-i18n="skills_prompt">Prompt Engineering:</strong> <span data-i18n="skills_prompt_list">Advanced prompting, fine-tuning</span></span></div>
+                        <div class="skill-item"><i class="fas fa-chart-line"></i> <span><strong data-i18n="skills_mlops">MLOps:</strong> <span data-i18n="skills_mlops_list">Model deployment, monitoring</span></span></div>
+                        <div class="skill-item"><i class="fas fa-project-diagram"></i> <span><strong data-i18n="skills_nlp">NLP & CV:</strong> <span data-i18n="skills_nlp_list">Transformers, CNN, RNN</span></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soft Skills Section -->
+    <section id="soft-skills" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="soft_title">Soft Skills</h2>
+                <p data-i18n="soft_subtitle">The human side of engineering & collaboration</p>
+            </div>
+            <div class="soft-skills-grid">
+                <div class="soft-skill-card">
+                    <i class="fas fa-comments"></i>
+                    <h4 data-i18n="soft_communication">Communication</h4>
+                    <p data-i18n="soft_communication_desc">Clear, empathetic exchange with teams and clients, ensuring everyone stays aligned and informed throughout the project lifecycle.</p>
+                </div>
+                <div class="soft-skill-card">
+                    <i class="fas fa-users"></i>
+                    <h4 data-i18n="soft_teamwork">Teamwork</h4>
+                    <p data-i18n="soft_teamwork_desc">Collaborative spirit with cross-functional synergy, fostering an environment where diverse perspectives lead to better solutions.</p>
+                </div>
+                <div class="soft-skill-card">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h4 data-i18n="soft_problem">Problem Solving</h4>
+                    <p data-i18n="soft_problem_desc">Analytical mindset with creative solutions, approaching complex challenges with innovative thinking and systematic analysis.</p>
+                </div>
+                <div class="soft-skill-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <h4 data-i18n="soft_adaptability">Adaptability</h4>
+                    <p data-i18n="soft_adaptability_desc">Thrive in fast‑paced, evolving environments, quickly learning new technologies and adjusting to changing requirements.</p>
+                </div>
+                <div class="soft-skill-card">
+                    <i class="fas fa-clock"></i>
+                    <h4 data-i18n="soft_time">Time Management</h4>
+                    <p data-i18n="soft_time_desc">Prioritize effectively, deliver on time, and consistently exceed expectations through efficient workflow organization.</p>
+                </div>
+                <div class="soft-skill-card">
+                    <i class="fas fa-crown"></i>
+                    <h4 data-i18n="soft_leadership">Leadership</h4>
+                    <p data-i18n="soft_leadership_desc">Guide projects, mentor junior developers, and inspire teams to achieve their best work through clear direction and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="services_title">My Services</h2>
+                <p data-i18n="services_subtitle">Comprehensive solutions to help your business thrive in the digital age</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service1_title">Full Stack Development</h3>
+                        <p data-i18n="service1_desc">End-to-end web application development using modern technologies. From responsive frontends with React/Vue to scalable backends with Node.js/Python.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service2_title">AI Engineering</h3>
+                        <p data-i18n="service2_desc">Design and implementation of intelligent systems using machine learning and deep learning. Custom AI models for prediction, classification, and automation.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-magic"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service3_title">Generative AI Solutions</h3>
+                        <p data-i18n="service3_desc">Creation of AI systems that generate novel content including text, images, code, and multimedia using cutting-edge generative models like GPT and DALL-E.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-keyboard"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service4_title">AI Prompt Engineering</h3>
+                        <p data-i18n="service4_desc">Expert crafting of effective prompts and fine-tuning of AI models for optimal performance. Optimize AI interactions to produce high-quality outputs.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service5_title">Application Development</h3>
+                        <p data-i18n="service5_desc">Cross-platform mobile and desktop application development using React Native, Flutter, and Electron for iOS, Android, Windows, and macOS.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="service-content">
+                        <h3 data-i18n="service6_title">AI Consulting & Strategy</h3>
+                        <p data-i18n="service6_desc">Strategic guidance on implementing AI solutions that align with business objectives. Identify opportunities and build technical infrastructure for AI success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="testimonials_title">Client Testimonials</h2>
+                <p data-i18n="testimonials_subtitle">What people say about working with me</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonials-track" id="testimonialsTrack"></div>
+                <div class="testimonials-controls">
+                    <button class="testimonial-btn" id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+                    <div class="testimonials-dots" id="testimonialsDots"></div>
+                    <button class="testimonial-btn" id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="contact_title">Get In Touch</h2>
+                <p data-i18n="contact_subtitle">Ready to start a project or have questions? Let's connect!</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h4 data-i18n="contact_location">Location</h4>
+                            <p data-i18n="contact_location_value">Kigali, Rwanda</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4 data-i18n="contact_email">Email</h4>
+                            <p>aliabdalla09zx@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h4 data-i18n="contact_phone">Phone</h4>
+                            <p data-i18n="contact_phone_value">+250 0795679885</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="contact-details">
+                            <h4 data-i18n="contact_availability">Freelance Availability</h4>
+                            <p data-i18n="contact_availability_value">Available for select projects</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="form_name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="form_email">Your Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form_message">Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="Tell me about your project..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" id="contactSubmit" data-i18n="form_send">Send Message</button>
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 data-i18n="footer_name">Ali Abdalla</h3>
+                    <p data-i18n="footer_bio">Full Stack Developer, AI Engineer, and Generative AI Specialist with a passion for creating intelligent digital solutions that drive results.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer_quick_links">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#about" data-i18n="nav_about">About</a></li>
+                        <li><a href="#goals" data-i18n="nav_goals">Goals</a></li>
+                        <li><a href="#hobbies" data-i18n="nav_hobbies">Hobbies</a></li>
+                        <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+                        <li><a href="#soft-skills" data-i18n="nav_soft_skills">Soft Skills</a></li>
+                        <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer_services">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services" data-i18n="service1_title">Full Stack Development</a></li>
+                        <li><a href="#services" data-i18n="service2_title">AI Engineering</a></li>
+                        <li><a href="#services" data-i18n="service3_title">Generative AI</a></li>
+                        <li><a href="#services" data-i18n="service4_title">Prompt Engineering</a></li>
+                        <li><a href="#services" data-i18n="service5_title">App Development</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer_newsletter">Newsletter</h3>
+                    <p data-i18n="footer_newsletter_desc">Subscribe for the latest updates and insights.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;" data-i18n="footer_subscribe">Subscribe</button>
+                    </form>
+                    <div class="form-status" id="newsletterStatus"></div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-i18n="footer_copyright">&copy; 2024 ALZAIM Ali. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3><i class="fas fa-robot"></i> <span data-i18n="chat_title">AI Assistant</span></h3>
+                <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message" data-i18n="chat_welcome">
+                    Hello! I'm ALZAIM Ali's AI assistant. I can answer questions about his skills, experience, services, and how we can work together. How can I help you today?
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator" data-i18n="chat_typing">AI is typing...</div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" data-i18n-placeholder="chat_placeholder" placeholder="Type your question...">
+                <button class="chat-send" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // ===========================================
+        // COMPLETE TRANSLATION OBJECT
+        // ===========================================
+        const translations = {
+            en: {
+                // Navigation
+                logo: "ALZAIM Ali",
+                nav_home: "Home",
+                nav_about: "About",
+                nav_goals: "Goals",
+                nav_hobbies: "Hobbies",
+                nav_skills: "Skills",
+                nav_soft_skills: "Soft Skills",
+                nav_services: "Services",
+                nav_contact: "Contact",
+                theme: "Theme",
+                
+                // Hero Section
+                hero_greeting: "Hi, I'm",
+                hero_name: "ALZAIM Ali",
+                hero_description: "Full Stack Developer & AI Engineer specializing in creating intelligent, user-centered digital solutions that bridge cutting-edge AI technology with practical business applications.",
+                hero_btn_contact: "Get In Touch",
+                hero_btn_learn: "Learn More",
+                
+                // About Section
+                about_title: "About Me",
+                about_subtitle: "Discover my journey in technology and business",
+                about_heading: "My Journey in Business & Technology",
+                about_para1: "I'm Ali Abdalla Ismail Abdall, a passionate Full Stack Developer, AI Engineer, and Generative AI Specialist with a strong foundation in both technology and science. I specialize in creating intelligent, user-centered digital solutions that bridge the gap between cutting-edge AI technology and practical business applications.",
+                about_para2: "I completed my secondary education with a strong background in biology, which fuels my analytical thinking and problem-solving approach in tech. My journey into AI has deepened my understanding of how technology can be used to transform ideas into intelligent, human-focused experiences.",
+                about_para3: "Currently, I'm expanding my expertise by mastering Machine Learning and Deep Learning — exploring how data-driven intelligence can power the next generation of applications. Beyond tech, I bring valuable business experience from a young age, giving me a unique entrepreneurial mindset.",
+                about_btn: "Let's Work Together",
+                
+                // Goals Section - NEW
+                goals_title: "My Vision & Goals",
+                goals_subtitle: "Driven by purpose, guided by continuous learning",
+                goals_heading: "Building Tomorrow's Solutions, Today",
+                goals_description: "I believe that every challenge is an opportunity in disguise. My journey is fueled by an insatiable curiosity and a commitment to continuous learning. I don't just write code; I craft solutions that have the potential to transform lives and empower communities. Every book I read, every problem I solve, and every mistake I make is a stepping stone toward my ultimate goal: creating something meaningful that serves humanity.",
+                goals_quote: "The only way to do great work is to love what you learn and never stop growing.",
+                goal1_title: "Lifelong Learning",
+                goal1_desc: "I dedicate time daily to reading and studying—from technical documentation to business biographies. Knowledge isn't just power; it's the foundation of innovation.",
+                goal2_title: "Solving Real Problems",
+                goal2_desc: "I thrive on complexity. Whether it's debugging code or designing business strategies, I see challenges as puzzles waiting to be solved.",
+                goal3_title: "Building a Legacy",
+                goal3_desc: "My dream is to build a successful business that creates meaningful impact—developing products and services that genuinely help people.",
+                goal4_title: "Learning from Failure",
+                goal4_desc: "Every mistake is a lesson. I embrace failure as a teacher, using setbacks as fuel to refine my approach and grow stronger.",
+                goal5_title: "Human-Centered Innovation",
+                goal5_desc: "I'm driven by the dream of inventing something that helps humanity—technology that solves real problems and improves lives.",
+                goal6_title: "Business Acumen",
+                goal6_desc: "I immerse myself in books on success, entrepreneurship, and self-development. Understanding business is as important as mastering technology.",
+                
+                // Hobbies Section - NEW
+                hobbies_title: "Beyond the Code",
+                hobbies_subtitle: "The habits and passions that shape my perspective",
+                hobby1_title: "Strategic Reading",
+                hobby1_desc: "I devour books on business strategy, entrepreneurship, and personal development. Each page offers insights that shape my thinking and approach to building solutions.",
+                hobby1_tag1: "Success",
+                hobby1_tag2: "Entrepreneurship",
+                hobby1_tag3: "Self-Development",
+                hobby1_tag4: "Innovation",
+                hobby2_title: "Deep Study",
+                hobby2_desc: "Learning isn't a phase; it's a lifestyle. I dedicate hours daily to studying emerging technologies, business models, and timeless principles of success.",
+                hobby2_tag1: "AI/ML",
+                hobby2_tag2: "Web Dev",
+                hobby2_tag3: "Business",
+                hobby2_tag4: "Strategy",
+                hobby3_title: "Algorithmic Thinking",
+                hobby3_desc: "I find joy in breaking down complex problems and building elegant solutions. Whether it's coding challenges or business puzzles, I love the process of discovery.",
+                hobby3_tag1: "Algorithms",
+                hobby3_tag2: "Logic",
+                hobby3_tag3: "Optimization",
+                hobby3_tag4: "Innovation",
+                hobby4_title: "Strategic Planning",
+                hobby4_desc: "I think in systems and patterns. Analyzing market trends, planning product roadmaps, and anticipating future needs is a hobby that sharpens my business instincts.",
+                hobby4_tag1: "Market Analysis",
+                hobby4_tag2: "Product Strategy",
+                hobby4_tag3: "Vision",
+                hobby4_tag4: "Planning",
+                hobby5_title: "Entrepreneurial Exploration",
+                hobby5_desc: "I'm constantly exploring business ideas, studying successful founders, and understanding what makes ventures thrive. It's not just work; it's a passion.",
+                hobby5_tag1: "Startups",
+                hobby5_tag2: "Innovation",
+                hobby5_tag3: "Leadership",
+                hobby5_tag4: "Growth",
+                hobby6_title: "Personal Mastery",
+                hobby6_desc: "I believe in optimizing every aspect of life—from productivity systems to mindset training. Self-improvement is a disciplined practice, not an occasional activity.",
+                hobby6_tag1: "Productivity",
+                hobby6_tag2: "Mindset",
+                hobby6_tag3: "Discipline",
+                hobby6_tag4: "Growth",
+                
+                // Skills Section
+                skills_title: "Technical Skills",
+                skills_subtitle: "A combination of technical expertise and strategic thinking abilities",
+                skills_fullstack: "Full Stack Development",
+                skills_frontend: "Frontend:",
+                skills_frontend_list: "HTML5, CSS3, JavaScript, React.js, Vue.js",
+                skills_backend: "Backend:",
+                skills_backend_list: "Node.js, Express.js, Python, Django, Flask",
+                skills_database: "Database:",
+                skills_database_list: "MongoDB, MySQL, PostgreSQL, Firebase",
+                skills_mobile: "Mobile:",
+                skills_mobile_list: "React Native, Flutter",
+                skills_devops: "DevOps:",
+                skills_devops_list: "AWS, Docker, CI/CD, Git",
+                skills_ai: "AI & Machine Learning",
+                skills_ai_eng: "AI Engineering:",
+                skills_ai_list: "TensorFlow, PyTorch, Keras",
+                skills_genai: "Generative AI:",
+                skills_genai_list: "GPT, DALL-E, Stable Diffusion",
+                skills_prompt: "Prompt Engineering:",
+                skills_prompt_list: "Advanced prompting, fine-tuning",
+                skills_mlops: "MLOps:",
+                skills_mlops_list: "Model deployment, monitoring",
+                skills_nlp: "NLP & CV:",
+                skills_nlp_list: "Transformers, CNN, RNN",
+                
+                // Soft Skills Section
+                soft_title: "Soft Skills",
+                soft_subtitle: "The human side of engineering & collaboration",
+                soft_communication: "Communication",
+                soft_communication_desc: "Clear, empathetic exchange with teams and clients, ensuring everyone stays aligned and informed throughout the project lifecycle.",
+                soft_teamwork: "Teamwork",
+                soft_teamwork_desc: "Collaborative spirit with cross-functional synergy, fostering an environment where diverse perspectives lead to better solutions.",
+                soft_problem: "Problem Solving",
+                soft_problem_desc: "Analytical mindset with creative solutions, approaching complex challenges with innovative thinking and systematic analysis.",
+                soft_adaptability: "Adaptability",
+                soft_adaptability_desc: "Thrive in fast‑paced, evolving environments, quickly learning new technologies and adjusting to changing requirements.",
+                soft_time: "Time Management",
+                soft_time_desc: "Prioritize effectively, deliver on time, and consistently exceed expectations through efficient workflow organization.",
+                soft_leadership: "Leadership",
+                soft_leadership_desc: "Guide projects, mentor junior developers, and inspire teams to achieve their best work through clear direction and support.",
+                
+                // Services Section
+                services_title: "My Services",
+                services_subtitle: "Comprehensive solutions to help your business thrive in the digital age",
+                service1_title: "Full Stack Development",
+                service1_desc: "End-to-end web application development using modern technologies. From responsive frontends with React/Vue to scalable backends with Node.js/Python.",
+                service2_title: "AI Engineering",
+                service2_desc: "Design and implementation of intelligent systems using machine learning and deep learning. Custom AI models for prediction, classification, and automation.",
+                service3_title: "Generative AI Solutions",
+                service3_desc: "Creation of AI systems that generate novel content including text, images, code, and multimedia using cutting-edge generative models like GPT and DALL-E.",
+                service4_title: "AI Prompt Engineering",
+                service4_desc: "Expert crafting of effective prompts and fine-tuning of AI models for optimal performance. Optimize AI interactions to produce high-quality outputs.",
+                service5_title: "Application Development",
+                service5_desc: "Cross-platform mobile and desktop application development using React Native, Flutter, and Electron for iOS, Android, Windows, and macOS.",
+                service6_title: "AI Consulting & Strategy",
+                service6_desc: "Strategic guidance on implementing AI solutions that align with business objectives. Identify opportunities and build technical infrastructure for AI success.",
+                
+                // Testimonials Section
+                testimonials_title: "Client Testimonials",
+                testimonials_subtitle: "What people say about working with me",
+                
+                // Contact Section
+                contact_title: "Get In Touch",
+                contact_subtitle: "Ready to start a project or have questions? Let's connect!",
+                contact_location: "Location",
+                contact_location_value: "Kigali, Rwanda",
+                contact_email: "Email",
+                contact_phone: "Phone",
+                contact_phone_value: "+250 0795679885",
+                contact_availability: "Freelance Availability",
+                contact_availability_value: "Available for select projects",
+                
+                // Form
+                form_name: "Your Name",
+                form_email: "Your Email",
+                form_message: "Your Message",
+                form_send: "Send Message",
+                form_name_placeholder: "Enter your name",
+                form_email_placeholder: "Enter your email",
+                form_message_placeholder: "Tell me about your project...",
+                
+                // Footer
+                footer_name: "Ali Abdalla",
+                footer_bio: "Full Stack Developer, AI Engineer, and Generative AI Specialist with a passion for creating intelligent digital solutions that drive results.",
+                footer_quick_links: "Quick Links",
+                footer_services: "Services",
+                footer_newsletter: "Newsletter",
+                footer_newsletter_desc: "Subscribe for the latest updates and insights.",
+                footer_subscribe: "Subscribe",
+                footer_copyright: "© 2024 ALZAIM Ali. All Rights Reserved.",
+                
+                // Chatbot
+                chat_title: "AI Assistant",
+                chat_welcome: "Hello! I'm ALZAIM Ali's AI assistant. I can answer questions about his skills, experience, services, and how we can work together. How can I help you today?",
+                chat_typing: "AI is typing...",
+                chat_placeholder: "Type your question...",
+                
+                // Form Status Messages
+                form_success: "Thank you for your message! I'll get back to you within 24 hours.",
+                form_error: "Please fix the errors below",
+                form_network_error: "Network error. Please check your connection.",
+                newsletter_success: "Thank you for subscribing!",
+                newsletter_error: "Please enter a valid email",
+                newsletter_exists: "You're already subscribed!"
+            },
+            ar: {
+                // Navigation
+                logo: "الزعيم علي",
+                nav_home: "الرئيسية",
+                nav_about: "من أنا",
+                nav_goals: "أهدافي",
+                nav_hobbies: "هواياتي",
+                nav_skills: "المهارات",
+                nav_soft_skills: "المهارات الشخصية",
+                nav_services: "الخدمات",
+                nav_contact: "اتصل بي",
+                theme: "المظهر",
+                
+                // Hero Section
+                hero_greeting: "مرحباً، أنا",
+                hero_name: "الزعيم علي",
+                hero_description: "مطور ويب شامل ومهندس ذكاء اصطناعي متخصص في إنشاء حلول رقمية ذكية تركز على المستخدم، تجمع بين تقنيات الذكاء الاصطناعي المتطورة والتطبيقات العملية للأعمال.",
+                hero_btn_contact: "تواصل معي",
+                hero_btn_learn: "اعرف المزيد",
+                
+                // About Section
+                about_title: "من أنا",
+                about_subtitle: "اكتشف رحلتي في التكنولوجيا والأعمال",
+                about_heading: "رحلتي في الأعمال والتكنولوجيا",
+                about_para1: "أنا علي عبدالله إسماعيل عبدال، مطور ويب شامل ومهندس ذكاء اصطناعي وأخصائي ذكاء اصطناعي توليدي شغوف، مع أساس قوي في كل من التكنولوجيا والعلوم. أتخصص في إنشاء حلول رقمية ذكية تركز على المستخدم، تسد الفجوة بين تقنيات الذكاء الاصطناعي المتطورة والتطبيقات العملية للأعمال.",
+                about_para2: "أكملت تعليمي الثانوي بخلفية قوية في علم الأحياء، مما يغذي تفكيري التحليلي ومنهجي في حل المشكلات في مجال التكنولوجيا. لقد عمقت رحلتي في الذكاء الاصطناعي فهمي لكيفية استخدام التكنولوجيا لتحويل الأفكار إلى تجارب ذكية تركز على الإنسان.",
+                about_para3: "حالياً، أوسع خبرتي من خلال إتقان تعلم الآلة والتعلم العميق - مستكشفاً كيف يمكن للذكاء المبني على البيانات أن يقود الجيل التالي من التطبيقات. إلى جانب التكنولوجيا، أمتلك خبرة أعمال قيمة منذ سن مبكرة، مما يمنحني عقلية ريادية فريدة.",
+                about_btn: "لنعمل معاً",
+                
+                // Goals Section - NEW
+                goals_title: "رؤيتي وأهدافي",
+                goals_subtitle: "مدفوع بالهدف، موجه بالتعلم المستمر",
+                goals_heading: "بناء حلول الغد، اليوم",
+                goals_description: "أؤمن أن كل تحد هو فرصة مقنعة. رحلتي تغذيها فضول لا يشبع والتزام بالتعلم المستمر. أنا لا أكتب كوداً فقط؛ أنا أصنع حلولاً لديها القدرة على تغيير حياة الناس وتمكين المجتمعات. كل كتاب أقرأه، وكل مشكلة أحلها، وكل خطأ أرتكبه هو خطوة نحو هدفي النهائي: خلق شيء ذو معنى يخدم الإنسانية.",
+                goals_quote: "الطريقة الوحيدة للقيام بعمل عظيم هي أن تحب ما تتعلم وألا تتوقف عن النمو.",
+                goal1_title: "التعلم مدى الحياة",
+                goal1_desc: "أخصص وقتاً يومياً للقراءة والدراسة - من الوثائق التقنية إلى السير الذاتية لرجال الأعمال. المعرفة ليست مجرد قوة؛ إنها أساس الابتكار.",
+                goal2_title: "حل المشكلات الحقيقية",
+                goal2_desc: "أزدهر في التعقيد. سواء كان تصحيح الأخطاء البرمجية أو تصميم استراتيجيات الأعمال، أرى التحديات كألغاز تنتظر الحل.",
+                goal3_title: "بناء إرث",
+                goal3_desc: "حلمي هو بناء مشروع ناجح يخلق تأثيراً ذا معنى - تطوير منتجات وخدمات تساعد الناس حقاً.",
+                goal4_title: "التعلم من الفشل",
+                goal4_desc: "كل خطأ هو درس. أتقبل الفشل كمعلم، باستخدام النكسات كوقود لتحسين نهجي والنمو بشكل أقوى.",
+                goal5_title: "الابتكار المتمحور حول الإنسان",
+                goal5_desc: "أنا مدفوع بحلم اختراع شيء يساعد البشرية - تكنولوجيا تحل مشكلات حقيقية وتحسن الحياة.",
+                goal6_title: "الفطنة التجارية",
+                goal6_desc: "أغمر نفسي في كتب النجاح وريادة الأعمال وتطوير الذات. فهم الأعمال لا يقل أهمية عن إتقان التكنولوجيا.",
+                
+                // Hobbies Section - NEW
+                hobbies_title: "ما وراء الكود",
+                hobbies_subtitle: "العادات والشغف التي تشكل منظوري",
+                hobby1_title: "القراءة الاستراتيجية",
+                hobby1_desc: "ألتهم كتب استراتيجية الأعمال وريادة الأعمال والتطوير الشخصي. كل صفحة تقدم رؤى تشكل تفكيري ونهجي في بناء الحلول.",
+                hobby1_tag1: "النجاح",
+                hobby1_tag2: "ريادة الأعمال",
+                hobby1_tag3: "تطوير الذات",
+                hobby1_tag4: "الابتكار",
+                hobby2_title: "الدراسة المتعمقة",
+                hobby2_desc: "التعلم ليس مرحلة؛ إنه أسلوب حياة. أخصص ساعات يومياً لدراسة التقنيات الناشئة ونماذج الأعمال ومبادئ النجاح الخالدة.",
+                hobby2_tag1: "الذكاء الاصطناعي",
+                hobby2_tag2: "تطوير الويب",
+                hobby2_tag3: "الأعمال",
+                hobby2_tag4: "الاستراتيجية",
+                hobby3_title: "التفكير الخوارزمي",
+                hobby3_desc: "أجد متعة في تحليل المشكلات المعقدة وبناء حلول أنيقة. سواء كانت تحديات برمجية أو ألغاز أعمال، أحب عملية الاكتشاف.",
+                hobby3_tag1: "الخوارزميات",
+                hobby3_tag2: "المنطق",
+                hobby3_tag3: "التحسين",
+                hobby3_tag4: "الابتكار",
+                hobby4_title: "التخطيط الاستراتيجي",
+                hobby4_desc: "أفكر في الأنظمة والأنماط. تحليل اتجاهات السوق، تخطيط خرائط طريق المنتجات، وتوقع الاحتياجات المستقبلية هي هواية تشحذ غرائزي التجارية.",
+                hobby4_tag1: "تحليل السوق",
+                hobby4_tag2: "استراتيجية المنتج",
+                hobby4_tag3: "الرؤية",
+                hobby4_tag4: "التخطيط",
+                hobby5_title: "الاستكشاف الريادي",
+                hobby5_desc: "أستكشف باستمرار أفكار الأعمال، أدرس المؤسسين الناجحين، وأفهم ما يجعل المشاريع تزدهر. إنه ليس مجرد عمل؛ إنه شغف.",
+                hobby5_tag1: "الشركات الناشئة",
+                hobby5_tag2: "الابتكار",
+                hobby5_tag3: "القيادة",
+                hobby5_tag4: "النمو",
+                hobby6_title: "الإتقان الشخصي",
+                hobby6_desc: "أؤمن بتحسين كل جانب من جوانب الحياة - من أنظمة الإنتاجية إلى تدريب العقلية. تحسين الذات هو ممارسة منضبطة، وليس نشاطاً عرضياً.",
+                hobby6_tag1: "الإنتاجية",
+                hobby6_tag2: "العقلية",
+                hobby6_tag3: "الانضباط",
+                hobby6_tag4: "النمو",
+                
+                // Skills Section
+                skills_title: "المهارات التقنية",
+                skills_subtitle: "مزيج من الخبرة التقنية والقدرات الاستراتيجية",
+                skills_fullstack: "تطوير الويب الشامل",
+                skills_frontend: "الواجهة الأمامية:",
+                skills_frontend_list: "HTML5, CSS3, JavaScript, React.js, Vue.js",
+                skills_backend: "الواجهة الخلفية:",
+                skills_backend_list: "Node.js, Express.js, Python, Django, Flask",
+                skills_database: "قواعد البيانات:",
+                skills_database_list: "MongoDB, MySQL, PostgreSQL, Firebase",
+                skills_mobile: "تطبيقات الجوال:",
+                skills_mobile_list: "React Native, Flutter",
+                skills_devops: "العمليات التطويرية:",
+                skills_devops_list: "AWS, Docker, CI/CD, Git",
+                skills_ai: "الذكاء الاصطناعي وتعلم الآلة",
+                skills_ai_eng: "هندسة الذكاء الاصطناعي:",
+                skills_ai_list: "TensorFlow, PyTorch, Keras",
+                skills_genai: "الذكاء الاصطناعي التوليدي:",
+                skills_genai_list: "GPT, DALL-E, Stable Diffusion",
+                skills_prompt: "هندسة الاستدلال:",
+                skills_prompt_list: "استدلال متقدم, ضبط دقيق",
+                skills_mlops: "عمليات تعلم الآلة:",
+                skills_mlops_list: "نشر النماذج, مراقبة",
+                skills_nlp: "معالجة اللغة والرؤية:",
+                skills_nlp_list: "Transformers, CNN, RNN",
+                
+                // Soft Skills Section
+                soft_title: "المهارات الشخصية",
+                soft_subtitle: "الجانب الإنساني في الهندسة والتعاون",
+                soft_communication: "التواصل",
+                soft_communication_desc: "تبادل واضح ومتعاطف مع الفرق والعملاء، لضمان بقاء الجميع متوافقين ومطلعين طوال دورة حياة المشروع.",
+                soft_teamwork: "العمل الجماعي",
+                soft_teamwork_desc: "روح تعاونية مع تكامل عبر الوظائف، مما يعزز بيئة تؤدي فيها وجهات النظر المتنوعة إلى حلول أفضل.",
+                soft_problem: "حل المشكلات",
+                soft_problem_desc: "عقلية تحليلية مع حلول إبداعية، معالجة التحديات المعقدة بتفكير مبتكر وتحليل منهجي.",
+                soft_adaptability: "التكيف",
+                soft_adaptability_desc: "الازدهار في بيئات سريعة التطور، وتعلم تقنيات جديدة بسرعة والتكيف مع المتطلبات المتغيرة.",
+                soft_time: "إدارة الوقت",
+                soft_time_desc: "تحديد الأولويات بفعالية، التسليم في الوقت المحدد، وتجاوز التوقعات باستمرار من خلال تنظيم سير العمل بكفاءة.",
+                soft_leadership: "القيادة",
+                soft_leadership_desc: "توجيه المشاريع، إرشاد المطورين المبتدئين، وإلهام الفرق لتحقيق أفضل أعمالهم من خلال التوجيه والدعم الواضحين.",
+                
+                // Services Section
+                services_title: "خدماتي",
+                services_subtitle: "حلول شاملة لمساعدة عملك على الازدهار في العصر الرقمي",
+                service1_title: "تطوير الويب الشامل",
+                service1_desc: "تطوير تطبيقات ويب كاملة باستخدام التقنيات الحديثة. من واجهات أمامية متجاوبة مع React/Vue إلى خلفيات قابلة للتطوير مع Node.js/Python.",
+                service2_title: "هندسة الذكاء الاصطناعي",
+                service2_desc: "تصميم وتنفيذ أنظمة ذكية باستخدام تعلم الآلة والتعلم العميق. نماذج ذكاء اصطناعي مخصصة للتنبؤ والتصنيف والأتمتة.",
+                service3_title: "حلول الذكاء الاصطناعي التوليدي",
+                service3_desc: "إنشاء أنظمة ذكاء اصطناعي تولد محتوى جديداً بما في ذلك النصوص والصور والكود والوسائط المتعددة باستخدام نماذج توليدية متطورة مثل GPT و DALL-E.",
+                service4_title: "هندسة الاستدلال",
+                service4_desc: "صياغة استدلالات فعالة وضبط دقيق لنماذج الذكاء الاصطناعي للأداء الأمثل. تحسين تفاعلات الذكاء الاصطناعي لإنتاج مخرجات عالية الجودة.",
+                service5_title: "تطوير التطبيقات",
+                service5_desc: "تطوير تطبيقات الجوال وسطح المكتب عبر المنصات باستخدام React Native و Flutter و Electron لأجهزة iOS و Android و Windows و macOS.",
+                service6_title: "استشارات واستراتيجية الذكاء الاصطناعي",
+                service6_desc: "توجيه استراتيجي لتنفيذ حلول الذكاء الاصطناعي التي تتماشى مع أهداف العمل. تحديد الفرص وبناء البنية التحتية التقنية لنجاح الذكاء الاصطناعي.",
+                
+                // Testimonials Section
+                testimonials_title: "توصيات العملاء",
+                testimonials_subtitle: "ماذا يقول الناس عن العمل معي",
+                
+                // Contact Section
+                contact_title: "تواصل معي",
+                contact_subtitle: "هل أنت مستعد لبدء مشروع أو لديك أسئلة؟ دعنا نتواصل!",
+                contact_location: "الموقع",
+                contact_location_value: "كيغالي, رواندا",
+                contact_email: "البريد الإلكتروني",
+                contact_phone: "الهاتف",
+                contact_phone_value: "+250 0795679885",
+                contact_availability: "التفرغ للعمل الحر",
+                contact_availability_value: "متاح لمشاريع مختارة",
+                
+                // Form
+                form_name: "الاسم",
+                form_email: "البريد الإلكتروني",
+                form_message: "رسالتك",
+                form_send: "أرسل الرسالة",
+                form_name_placeholder: "أدخل اسمك",
+                form_email_placeholder: "أدخل بريدك الإلكتروني",
+                form_message_placeholder: "أخبرني عن مشروعك...",
+                
+                // Footer
+                footer_name: "علي عبدالله",
+                footer_bio: "مطور ويب شامل ومهندس ذكاء اصطناعي وأخصائي ذكاء اصطناعي توليدي شغوف بإنشاء حلول رقمية ذكية تحقق النتائج.",
+                footer_quick_links: "روابط سريعة",
+                footer_services: "الخدمات",
+                footer_newsletter: "النشرة البريدية",
+                footer_newsletter_desc: "اشترك للحصول على آخر التحديثات والرؤى.",
+                footer_subscribe: "اشترك",
+                footer_copyright: "© 2024 الزعيم علي. جميع الحقوق محفوظة.",
+                
+                // Chatbot
+                chat_title: "المساعد الذكي",
+                chat_welcome: "مرحباً! أنا المساعد الذكي للزعيم علي. يمكنني الإجابة على أسئلتك حول مهاراته وخبراته وخدماته وكيف يمكننا العمل معاً. كيف يمكنني مساعدتك اليوم؟",
+                chat_typing: "الذكاء الاصطناعي يكتب...",
+                chat_placeholder: "اكتب سؤالك...",
+                
+                // Form Status Messages
+                form_success: "شكراً لرسالتك! سأرد عليك خلال 24 ساعة.",
+                form_error: "الرجاء تصحيح الأخطاء أدناه",
+                form_network_error: "خطأ في الشبكة. الرجاء التحقق من اتصالك.",
+                newsletter_success: "شكراً لاشتراكك!",
+                newsletter_error: "الرجاء إدخال بريد إلكتروني صحيح",
+                newsletter_exists: "أنت مشترك بالفعل!"
+            }
+        };
+
+        // ===========================================
+        // LANGUAGE SWITCHER FUNCTIONALITY
+        // ===========================================
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const html = document.documentElement;
+
+        // Function to update all text content based on selected language
+        function updateLanguage(lang) {
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update placeholders for inputs
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+
+            // Update HTML dir attribute for RTL support
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            
+            // Update active state of language buttons
+            langButtons.forEach(btn => {
+                const btnLang = btn.getAttribute('data-lang');
+                btn.classList.toggle('active', btnLang === lang);
+            });
+
+            // Save to localStorage
+            localStorage.setItem('preferredLang', lang);
+            
+            // Refresh AOS to handle any layout changes
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+        }
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('preferredLang') || 'en';
+        updateLanguage(savedLang);
+
+        // Add click event listeners to language buttons
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                updateLanguage(lang);
+            });
+        });
+
+        // ===========================================
+        // API Configuration
+        // ===========================================
+        const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+            ? 'http://localhost:5000/api' 
+            : 'https://your-production-backend.com/api';
+
+        // ===========================================
+        // Theme Toggle
+        // ===========================================
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            
+            // Refresh AOS for any theme-based changes
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // ===========================================
+        // Enhanced Navigation
+        // ===========================================
+        const header = document.getElementById('mainHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        // Sticky header on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu functionality
+        if (menuToggle) {
+            menuToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.style.overflow = 'hidden';
+                    mobileOverlay.classList.add('active');
+                } else {
+                    document.body.style.overflow = '';
+                    mobileOverlay.classList.remove('active');
+                }
+            });
+        }
+
+        // Close mobile menu when clicking overlay
+        mobileOverlay.addEventListener('click', () => {
+            menuToggle.checked = false;
+            document.body.style.overflow = '';
+            mobileOverlay.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    menuToggle.checked = false;
+                    document.body.style.overflow = '';
+                    mobileOverlay.classList.remove('active');
+                }
+            });
+        });
+
+        // ===========================================
+        // Testimonials Carousel
+        // ===========================================
+        const testimonials = [
+            {
+                name: "Sarah Johnson",
+                position: "CEO, TechSolutions Inc.",
+                image: "https://randomuser.me/api/portraits/women/44.jpg",
+                text: "Ali delivered an exceptional website that perfectly captures our brand identity. His attention to detail and technical expertise made the entire process smooth and efficient.",
+                rating: 5
+            },
+            {
+                name: "Michael Chen",
+                position: "Product Manager, InnovateCo",
+                image: "https://randomuser.me/api/portraits/men/32.jpg",
+                text: "Working with Ali was a game-changer for our project. His AI implementation significantly improved our user engagement metrics. Highly recommended!",
+                rating: 5
+            },
+            {
+                name: "Emily Rodriguez",
+                position: "Marketing Director, GrowthLab",
+                image: "https://randomuser.me/api/portraits/women/63.jpg",
+                text: "Ali's full stack development skills are outstanding. He transformed our complex requirements into a beautiful, responsive website that works perfectly across all devices.",
+                rating: 4
+            }
+        ];
+
+        const track = document.getElementById('testimonialsTrack');
+        const dotsContainer = document.getElementById('testimonialsDots');
+        let currentIndex = 0;
+
+        // Render testimonials
+        testimonials.forEach((t, i) => {
+            const card = document.createElement('div');
+            card.className = `testimonial-card ${i === 0 ? 'active' : ''}`;
+            card.innerHTML = `
+                <div class="testimonial-content">
+                    <div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+                    <p>"${t.text}"</p>
+                    <div class="testimonial-author">
+                        <img src="${t.image}" alt="${t.name}" class="author-img">
+                        <div class="author-info">
+                            <h4>${t.name}</h4>
+                            <span>${t.position}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            track.appendChild(card);
+            
+            const dot = document.createElement('button');
+            dot.className = `testimonial-dot ${i === 0 ? 'active' : ''}`;
+            dot.dataset.index = i;
+            dotsContainer.appendChild(dot);
+        });
+
+        const cards = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function updateTestimonials() {
+            cards.forEach((c, i) => c.classList.toggle('active', i === currentIndex));
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        }
+
+        document.getElementById('prevTestimonial').addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            updateTestimonials();
+        });
+
+        document.getElementById('nextTestimonial').addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % cards.length;
+            updateTestimonials();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentIndex = parseInt(dot.dataset.index);
+                updateTestimonials();
+            });
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % cards.length;
+            updateTestimonials();
+        }, 5000);
+
+        // ===========================================
+        // Contact Form Handler
+        // ===========================================
+        const contactForm = document.getElementById('contactForm');
+        const contactSubmit = document.getElementById('contactSubmit');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+            
+            // Validate form
+            const errors = validateContactForm(formData);
+            if (Object.keys(errors).length > 0) {
+                showFieldErrors(errors);
+                const currentLang = localStorage.getItem('preferredLang') || 'en';
+                showFormStatus(translations[currentLang].form_error, 'error', formStatus);
+                return;
+            }
+            
+            // Disable button and show loading
+            contactSubmit.disabled = true;
+            contactSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                
+                const response = await fetch(`${API_BASE_URL}/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData),
+                    signal: controller.signal
+                }).finally(() => clearTimeout(timeoutId));
+                
+                const data = await response.json();
+                const currentLang = localStorage.getItem('preferredLang') || 'en';
+                
+                if (response.ok && data.success) {
+                    showFormStatus(translations[currentLang].form_success, 'success', formStatus);
+                    contactForm.reset();
+                } else {
+                    showFormStatus(data.message || translations[currentLang].form_error, 'error', formStatus);
+                }
+            } catch (error) {
+                console.error('Contact form error:', error);
+                const currentLang = localStorage.getItem('preferredLang') || 'en';
+                if (error.name === 'AbortError') {
+                    showFormStatus('Request timeout. Please try again.', 'error', formStatus);
+                } else {
+                    showFormStatus(translations[currentLang].form_network_error, 'error', formStatus);
+                }
+            } finally {
+                contactSubmit.disabled = false;
+                contactSubmit.innerHTML = translations[localStorage.getItem('preferredLang') || 'en'].form_send;
+            }
+        });
+
+        function validateContactForm(data) {
+            const errors = {};
+            if (!data.name || data.name.length < 2) errors.name = 'Name must be at least 2 characters';
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!data.email || !emailRegex.test(data.email)) errors.email = 'Valid email is required';
+            if (!data.message || data.message.length < 10) errors.message = 'Message must be at least 10 characters';
+            return errors;
+        }
+
+        function showFieldErrors(errors) {
+            for (const [field, message] of Object.entries(errors)) {
+                const input = document.getElementById(field);
+                if (input) {
+                    input.classList.add('error');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'field-error';
+                    errorDiv.textContent = message;
+                    input.parentNode.appendChild(errorDiv);
+                }
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.field-error').forEach(el => el.remove());
+            document.querySelectorAll('.form-control.error').forEach(el => el.classList.remove('error'));
+        }
+
+        function showFormStatus(message, type, element) {
+            element.textContent = message;
+            element.className = `form-status ${type}`;
+            element.style.display = 'block';
+            if (type === 'success') {
+                setTimeout(() => {
+                    element.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // ===========================================
+        // Newsletter Form Handler
+        // ===========================================
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterStatus = document.getElementById('newsletterStatus');
+
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+            const currentLang = localStorage.getItem('preferredLang') || 'en';
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showFormStatus(translations[currentLang].newsletter_error, 'error', newsletterStatus);
+                return;
+            }
+            
+            // Disable button
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+            
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                
+                const response = await fetch(`${API_BASE_URL}/newsletter`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email }),
+                    signal: controller.signal
+                }).finally(() => clearTimeout(timeoutId));
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showFormStatus(translations[currentLang].newsletter_success, 'success', newsletterStatus);
+                    newsletterForm.reset();
+                } else {
+                    showFormStatus(data.message || translations[currentLang].newsletter_error, 'error', newsletterStatus);
+                }
+            } catch (error) {
+                console.error('Newsletter error:', error);
+                showFormStatus(translations[currentLang].form_network_error, 'error', newsletterStatus);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = translations[currentLang].footer_subscribe;
+            }
+        });
+
+        // ===========================================
+        // AI Chatbot
+        // ===========================================
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // AI Knowledge Base - Comprehensive training data
+        const aiKnowledge = {
+            about: {
+                name: "ALZAIM Ali (Ali Abdalla Ismail Abdall)",
+                title: "Full Stack Developer & AI Engineer",
+                location: "Kigali, Rwanda",
+                background: "Passionate developer with strong foundation in biology, which fuels analytical thinking. Specializes in creating intelligent, user-centered digital solutions that bridge AI technology with practical business applications.",
+                education: "Secondary education with biology background, self-taught in programming, AI, and web development.",
+                interests: "Technology, Artificial Intelligence, Business Strategy, Entrepreneurship, Science, Creative Design"
+            },
+            skills: {
+                frontend: ["HTML5", "CSS3", "JavaScript", "React.js", "Vue.js", "Next.js"],
+                backend: ["Node.js", "Express.js", "Python", "Django", "Flask"],
+                database: ["MongoDB", "MySQL", "PostgreSQL", "Firebase"],
+                mobile: ["React Native", "Flutter"],
+                devops: ["AWS", "Docker", "CI/CD", "Git", "GitHub Actions"],
+                ai: ["TensorFlow", "PyTorch", "Keras", "Scikit-learn", "GPT", "DALL-E", "Stable Diffusion"],
+                ml: ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Transformers", "CNN", "RNN"]
+            },
+            services: [
+                "Full Stack Development - End-to-end web applications",
+                "AI Engineering - Custom machine learning solutions",
+                "Generative AI Solutions - AI-powered content generation",
+                "Prompt Engineering - Optimizing AI interactions",
+                "Application Development - Cross-platform mobile and desktop apps",
+                "AI Consulting - Strategic guidance on AI implementation"
+            ],
+            experience: [
+                "Developed responsive web applications using modern frameworks",
+                "Built and deployed machine learning models for various use cases",
+                "Created AI-powered chatbots and virtual assistants",
+                "Designed and implemented RESTful APIs and microservices",
+                "Led development teams on complex AI projects",
+                "Implemented CI/CD pipelines for automated deployment"
+            ],
+            projects: [
+                "AI-powered portfolio assistant",
+                "Machine learning models for predictive analytics",
+                "Full-stack e-commerce platforms with AI recommendations",
+                "Real-time chat applications with AI moderation",
+                "Generative AI content creation platforms",
+                "Cross-platform mobile applications with AI features"
+            ],
+            goals: [
+                "Create meaningful digital products combining design, code, and AI",
+                "Improve lives and empower communities through technology",
+                "Become a leading expert in Generative AI applications",
+                "Bridge business strategy with technical implementation",
+                "Contribute to open-source AI and development projects"
+            ],
+            hobbies: [
+                "Reading books on success, business, and self-development",
+                "Continuous studying of emerging technologies and business models",
+                "Solving complex problems and optimizing solutions",
+                "Strategic thinking and market analysis",
+                "Exploring entrepreneurial opportunities",
+                "Personal development and productivity optimization"
+            ],
+            pricing: "Project-based pricing varies depending on scope and requirements. Contact for a custom quote.",
+            timeline: "Typical project timelines range from 2-8 weeks depending on complexity.",
+            process: "Discovery → Planning → Design → Development → Testing → Deployment → Maintenance"
+        };
+
+        // Toggle chat window
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+            if (chatWindow.classList.contains('active')) {
+                chatInput.focus();
+            }
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        // Send message function
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+            
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            
+            try {
+                // Try to send to backend first
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch(`${API_BASE_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, timestamp: new Date().toISOString() }),
+                    signal: controller.signal
+                }).catch(() => null);
+                
+                clearTimeout(timeoutId);
+                
+                if (response && response.ok) {
+                    const data = await response.json();
+                    typingIndicator.classList.remove('active');
+                    addMessage(data.response, 'ai');
+                    
+                    // Log to backend if available
+                    fetch(`${API_BASE_URL}/chat/log`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            message, 
+                            response: data.response,
+                            timestamp: new Date().toISOString() 
+                        })
+                    }).catch(() => {});
+                    
+                    return;
+                }
+            } catch (error) {
+                console.log('Using local AI response');
+            }
+            
+            // Fallback to local AI response
+            setTimeout(() => {
+                typingIndicator.classList.remove('active');
+                const response = generateLocalResponse(message);
+                addMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function generateLocalResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+            
+            // Greetings
+            if (msg.match(/hello|hi|hey|greetings|مرحبا|السلام/)) {
+                return "Hello! I'm ALZAIM Ali's AI assistant. I can tell you about his skills in full stack development, AI engineering, and his services. What would you like to know?";
+            }
+            
+            // About Ali
+            if (msg.includes('who is ali') || msg.includes('about ali') || msg.includes('tell me about ali') || msg.includes('من هو')) {
+                return `${aiKnowledge.about.name} is a ${aiKnowledge.about.title} based in ${aiKnowledge.about.location}. ${aiKnowledge.about.background} He specializes in creating intelligent digital solutions that combine cutting-edge AI with practical business applications.`;
+            }
+            
+            // Skills
+            if (msg.includes('skill') || msg.includes('what can ali do') || msg.includes('technologies') || msg.includes('مهارات')) {
+                return `Ali has expertise in:\n\n💻 Frontend: ${aiKnowledge.skills.frontend.join(', ')}\n🔧 Backend: ${aiKnowledge.skills.backend.join(', ')}\n🗄️ Database: ${aiKnowledge.skills.database.join(', ')}\n🤖 AI/ML: ${aiKnowledge.skills.ai.join(', ')}\n📱 Mobile: ${aiKnowledge.skills.mobile.join(', ')}\n🚀 DevOps: ${aiKnowledge.skills.devops.join(', ')}\n\nHe's proficient in both traditional web development and cutting-edge AI technologies.`;
+            }
+            
+            // Services
+            if (msg.includes('service') || msg.includes('offer') || msg.includes('provide') || msg.includes('خدمات')) {
+                return `Ali offers these professional services:\n\n${aiKnowledge.services.map(s => `• ${s}`).join('\n')}\n\nEach service is tailored to meet specific client needs and business objectives.`;
+            }
+            
+            // Experience
+            if (msg.includes('experience') || msg.includes('work') || msg.includes('projects') || msg.includes('خبرة')) {
+                return `Ali has extensive experience including:\n\n${aiKnowledge.experience.map(exp => `• ${exp}`).join('\n')}\n\nHe has worked on diverse projects ranging from simple websites to complex AI systems.`;
+            }
+            
+            // Projects
+            if (msg.includes('project') || msg.includes('portfolio') || msg.includes('مشاريع')) {
+                return `Some notable projects include:\n\n${aiKnowledge.projects.map(p => `• ${p}`).join('\n')}\n\nHe's always exploring new ways to apply technology to solve real-world problems.`;
+            }
+            
+            // Goals
+            if (msg.includes('goal') || msg.includes('mission') || msg.includes('vision') || msg.includes('هدف')) {
+                return `Ali's goals include:\n\n${aiKnowledge.goals.map(g => `• ${g}`).join('\n')}`;
+            }
+            
+            // Hobbies
+            if (msg.includes('hobby') || msg.includes('free time') || msg.includes('passion') || msg.includes('هواية')) {
+                return `In his free time, Ali enjoys:\n\n${aiKnowledge.hobbies.map(h => `• ${h}`).join('\n')}\n\nThese activities fuel his creativity and strategic thinking.`;
+            }
+            
+            // Pricing
+            if (msg.includes('price') || msg.includes('cost') || msg.includes('rate') || msg.includes('fee') || msg.includes('سعر')) {
+                return aiKnowledge.pricing;
+            }
+            
+            // Timeline
+            if (msg.includes('timeline') || msg.includes('how long') || msg.includes('duration') || msg.includes('مدة')) {
+                return aiKnowledge.timeline;
+            }
+            
+            // Process
+            if (msg.includes('process') || msg.includes('work together') || msg.includes('how do you work') || msg.includes('عملية')) {
+                return `My development process follows these stages: ${aiKnowledge.process}`;
+            }
+            
+            // Contact
+            if (msg.includes('contact') || msg.includes('email') || msg.includes('reach') || msg.includes('hire') || msg.includes('اتصال')) {
+                return "You can reach Ali directly at aliabdalla09zx@gmail.com or through the contact form on this website. He typically responds within 24 hours.";
+            }
+            
+            // Location
+            if (msg.includes('location') || msg.includes('where') || msg.includes('based') || msg.includes('مكان')) {
+                return `Ali is based in ${aiKnowledge.about.location}, but works with clients worldwide through remote collaboration.`;
+            }
+            
+            // Default responses
+            const defaultResponses = [
+                "I'd be happy to tell you more about Ali's skills, services, or experience. What specific area interests you?",
+                "I can provide information about Ali's full stack development skills, AI expertise, or his project experience. What would you like to explore?",
+                "Feel free to ask about Ali's background, technical skills, services, or how we can work together on your project.",
+                "I'm here to answer any questions about Ali's work in web development, AI engineering, or his consulting services."
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', `${sender}-message`);
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Event listeners for chat
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===========================================
+        // Smooth Scrolling for Anchor Links
+        // ===========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
